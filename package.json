@@ -1,0 +1,13 @@
+
+{
+  "name": "starmoon-gtps",
+  "version": "1.0.0",
+  "description": "STARMOON Public Sandbox Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
