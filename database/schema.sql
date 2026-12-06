@@ -1,0 +1,36 @@
+
+CREATE TABLE players (
+    id BIGSERIAL PRIMARY KEY,
+    username VARCHAR(32) UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE player_currency (
+    player_id BIGINT PRIMARY KEY
+        REFERENCES players(id) ON DELETE CASCADE,
+    wl BIGINT DEFAULT 0,
+    dl BIGINT DEFAULT 0,
+    bgl BIGINT DEFAULT 0,
+    sml BIGINT DEFAULT 0
+);
+
+CREATE TABLE items (
+    id BIGINT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    rarity INTEGER DEFAULT 0,
+    custom BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE worlds (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(100) UNIQUE NOT NULL,
+    owner_id BIGINT REFERENCES players(id)
+);
+
+CREATE TABLE events (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    active BOOLEAN DEFAULT FALSE
+);
